@@ -20,6 +20,10 @@
 | 2026-11-30 | Missing features (no tracked 40) imputed with training-fold median inside the model pipeline | Drop players | Keeps n; imputer never sees held-out players |
 | 2026-11-30 | RESULT: WR movement score vs sep_over_expected r=0.12 (95% CI -0.11, 0.34), n=68. No model beats the mean baseline in nested CV. | | Reported as a null result, not tuned away |
 | 2026-11-30 | RESULT: CB movement score vs trail_gain r=0.43 (95% CI -0.04, 0.75), n=27, sign opposite to expectation. RF 5% better than baseline in CV but worse on 6-player holdout. | | Possible confounding by assignment (better athletes shadow better receivers); investigate in Phase 3 |
+| 2026-11-30 | CB confounding check: play-level OLS of trail gain on receiver quality (receiver's mean sep over expected), receiver draft pick, gap at snap, gap at break (SEs clustered by CB) | Team/scheme fixed effects | n=27 CBs across many teams; too few per team for fixed effects |
+| 2026-11-30 | RESULT: adjustment barely moves CB r (0.43 -> 0.41). Higher-scoring CBs do face better receivers (r=0.36, CI 0.05-0.63), but the play model explains only 2.5% of trail-gain variance | | Assignment is a partial, not full, explanation |
+| 2026-11-30 | RESULT (sensitivity): WR r stays 0.06-0.16 across smoothing windows 3-9 and min plays 25-200; CIs always include 0. CB r ranges -0.01 to 0.43 across min plays 5-20 | | CB finding is threshold-dependent and should be reported as not robust |
+| 2026-11-30 | Leave-one-out: dropping top speed takes WR r from 0.12 to 0.03; top speed is the only WR component with any signal (r=0.25) | | Suggests a speed-only score for the Kaggle writeup; to discuss |
 
 ## Open items (VERIFY)
 - Kaggle rules: eligibility wording for Undergraduate/Graduate track

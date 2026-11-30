@@ -34,6 +34,9 @@ python -m src.prepare_data       # clean -> data/processed/*.parquet, results/ta
 python -m src.build_features     # Combine metrics + game outcomes -> player_features_{WR,CB}.parquet
 python -m src.association        # correlation tests with bootstrap CIs -> results/tables/association_tests.csv
 python -m src.train_evaluate     # nested-CV model comparison -> results/tables, results/figures, models/
+python -m src.sensitivity        # smoothing / min-plays / leave-one-out checks -> results/figures/sensitivity.png
+python -m src.confounding        # CB result adjusted for receiver quality and alignment
+jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb   # EDA charts
 python -m pytest tests
 ```
 
