@@ -1,0 +1,21 @@
+table,step,rows_before,rows_removed,rows_after
+players,raw,510,0,510
+players,duplicate nfl_id,510,0,510
+combine_tracking,raw,463189,0,463189
+combine_tracking,ball rows (entity_type != PLAYER),463189,32095,431094
+combine_tracking,missing x/y/s/a,431094,0,431094
+combine_tracking,duplicate frames,431094,0,431094
+combine_tracking,speed > 12.0 yd/s or accel > 15.0 yd/s^2,431094,0,431094
+player_play,raw,314197,0,314197
+player_play,non-regular-season games,314197,64928,249269
+player_play,plays nullified by penalty,249269,8857,240412
+player_play,duplicate player-plays,240412,0,240412
+game_tracking,raw 2023,3665443,0,3665443
+game_tracking,2023: frames not in kept regular-season player-plays,3665443,957253,2708190
+game_tracking,raw 2024,7827944,0,7827944
+game_tracking,2024: frames not in kept regular-season player-plays,7827944,1901136,5926808
+game_tracking,raw 2025,11160903,0,11160903
+game_tracking,2025: frames not in kept regular-season player-plays,11160903,2512642,8648261
+game_tracking,missing x/y/s/a,17283259,0,17283259
+game_tracking,duplicate frames,17283259,0,17283259
+game_tracking,speed > 12.0 yd/s or accel > 15.0 yd/s^2,17283259,107,17283152

@@ -1,0 +1,9 @@
+position,step,count
+CB,man-coverage plays matched to a tracked receiver,984
+CB,kept: gap at break <= 5.0 yd,819
+WR,players at position,106
+WR,with Combine tracking and a game outcome,82
+WR,final sample (>= 50 plays),68
+CB,players at position,60
+CB,with Combine tracking and a game outcome,42
+CB,final sample (>= 10 plays),27
