@@ -10,13 +10,17 @@ from src.config import CB_MATCH_MAX_DIST, CB_MATCH_MAX_LATERAL, CB_TRAIL_DELAY_F
 from src.kinematics import detect_cuts, run_kinematics, turn_angles
 
 
-def wr_separation(plays: pd.DataFrame, players: pd.DataFrame) -> pd.DataFrame:
+def route_separation(plays: pd.DataFrame) -> pd.DataFrame:
+    """Route-level separation over expected for every tracked route runner (all positions)."""
     routes = plays[plays.route_ran.notna() & plays.separation_at_pass_forward.notna()].copy()
-    # Expected separation from every tracked route runner (all positions) on the same route vs. coverage family.
     cell = ["route_ran", "team_coverage_man_zone"]
     routes["expected_sep"] = routes.groupby(cell, dropna=False).separation_at_pass_forward.transform("mean")
     routes["sep_over_expected"] = routes.separation_at_pass_forward - routes.expected_sep
+    return routes
 
+
+def wr_separation(plays: pd.DataFrame, players: pd.DataFrame) -> pd.DataFrame:
+    routes = route_separation(plays)
     wr_ids = players.loc[players.nfl_position == "WR", "nfl_id"]
     wr = routes[routes.nfl_id.isin(wr_ids)]
     return wr.groupby("nfl_id").agg(
